@@ -3,157 +3,469 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>2027, 이것만은 바꿔 주세요 | 행정 불편 한 줄 롤링페이퍼</title>
+<title>내가 바꾸고 싶은 행정 불편 한 줄 | 2027 새해 번호표 롤링페이퍼</title>
+<meta name="description" content="올해 겪은 행정 불편을 번호표에 적어 뽑아 주세요. 공감이 많은 번호부터 전광판에 호출됩니다.">
+<!-- 글꼴은 모두 SIL Open Font License 1.1: Pretendard, Galmuri, Nanum Gothic Coding -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic+Coding:wght@400;700&display=swap" rel="stylesheet">
 <style>
-  :root { --bg:#f6f1e7; --ink:#2b2b2b; --accent:#c8102e; --line:#d9cfbf; }
+  :root {
+    --wall:#dfe4e7; --ink:#1b1d22; --sub:#5d5f66; --red:#d7261e; --red-text:#a8190f; --paper:#ffffff;
+    --machine:#f7f6f2; --edge:#c3c9cd; --led:#ff6a3d;
+    --sans:"Pretendard", -apple-system, "Malgun Gothic", sans-serif;
+    --mono:"Nanum Gothic Coding", monospace; --dot:"Galmuri11", "Galmuri9", monospace;
+    --ease-out:cubic-bezier(0.23, 1, 0.32, 1); --ease-in-out:cubic-bezier(0.77, 0, 0.175, 1);
+  }
   * { box-sizing:border-box; }
-  body { margin:0; font-family:-apple-system,"Malgun Gothic","Apple SD Gothic Neo",sans-serif; background:var(--bg); color:var(--ink); }
-  header { text-align:center; padding:40px 16px 16px; }
-  header small { color:var(--accent); font-weight:700; letter-spacing:.1em; }
-  h1 { margin:8px 0; font-size:clamp(24px,5vw,38px); }
-  header p { margin:0; color:#666; }
-  .count { margin-top:12px; font-weight:700; }
-  form { max-width:640px; margin:20px auto; padding:20px; background:#fff; border-radius:14px; box-shadow:0 2px 10px rgba(0,0,0,.06); }
-  label { display:block; font-weight:700; margin:12px 0 6px; }
-  .cats { display:flex; flex-wrap:wrap; gap:6px; }
-  .cats input { display:none; }
-  .cats span { display:inline-block; padding:6px 12px; border:1px solid var(--line); border-radius:20px; cursor:pointer; }
-  .cats input:checked + span { background:var(--ink); color:#fff; border-color:var(--ink); }
-  .cats input:focus-visible + span { outline:2px solid var(--accent); }
-  textarea { width:100%; padding:10px; font:inherit; font-size:16px; border:1px solid var(--line); border-radius:8px; resize:none; }
-  .row { display:flex; justify-content:space-between; align-items:center; margin-top:8px; font-size:14px; color:#666; }
-  .colors { display:flex; gap:6px; }
-  .colors input { appearance:none; width:26px; height:26px; border-radius:50%; border:2px solid #fff; box-shadow:0 0 0 1px var(--line); cursor:pointer; margin:0; }
-  .colors input:checked { box-shadow:0 0 0 2px var(--ink); }
-  button.submit { width:100%; margin-top:14px; padding:12px; font:inherit; font-weight:700; font-size:16px; color:#fff; background:var(--accent); border:0; border-radius:8px; cursor:pointer; }
-  .warn { color:var(--accent); font-size:14px; min-height:20px; margin-top:6px; }
-  .note-privacy { font-size:13px; color:#888; margin-top:8px; }
-  .filters { display:flex; flex-wrap:wrap; justify-content:center; gap:6px; padding:0 16px; }
-  .filters button { font:inherit; padding:6px 12px; border:1px solid var(--line); border-radius:20px; background:#fff; cursor:pointer; }
-  .filters button[aria-pressed="true"] { background:var(--ink); color:#fff; }
-  #board { columns:260px; column-gap:16px; max-width:1100px; margin:20px auto 60px; padding:0 16px; }
-  .card { break-inside:avoid; margin:0 0 16px; padding:16px; border-radius:6px; box-shadow:0 3px 8px rgba(0,0,0,.1); transform:rotate(var(--r)); }
-  .card.new { animation:pop .4s ease; }
-  @keyframes pop { from { transform:scale(.6); opacity:0; } }
-  .card .cat { font-size:12px; font-weight:700; opacity:.7; }
-  .card p { margin:8px 0 12px; font-size:17px; line-height:1.5; word-break:keep-all; }
-  .card .foot { display:flex; justify-content:space-between; align-items:center; font-size:13px; opacity:.8; }
-  .card button { font:inherit; font-size:13px; background:rgba(255,255,255,.6); border:0; border-radius:14px; padding:4px 10px; cursor:pointer; }
-  .card button[aria-pressed="true"] { background:var(--ink); color:#fff; }
-  footer { text-align:center; font-size:13px; color:#888; padding:0 16px 40px; }
+  body { margin:0; font-family:var(--sans); color:var(--ink); background:var(--wall); word-break:keep-all; overflow-wrap:break-word; }
+  h1, h2 { text-wrap:balance; } p { text-wrap:pretty; }
+  .ph { display:inline-block; } /* 이 덩어리 안에서는 줄이 바뀌지 않음 */
+  button, textarea { font:inherit; color:inherit; }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 24px; }
+
+  /* 전광판: 깜빡인 뒤 위로 넘어가는 LED */
+  .board { background:#121212; color:var(--led); border-bottom:6px solid #2a2a2a; }
+  .board .wrap { display:flex; align-items:center; gap:18px; min-height:72px; font-family:var(--dot); }
+  .board .now { flex:none; min-width:92px; padding:6px 10px; border:2px solid var(--led); font-size:14px; text-align:center; }
+  .ticker { position:relative; flex:1; min-width:0; height:36px; overflow:hidden; font-size:clamp(17px,2.4vw,22px); }
+  .ticker .line { position:absolute; inset:0; display:flex; align-items:center; white-space:nowrap; transition:transform 450ms var(--ease-in-out), opacity 450ms var(--ease-in-out); }
+  .ticker .line.enter { transform:translateY(100%); opacity:0; transition:none; }
+  .ticker .line.leave { transform:translateY(-100%); opacity:0; }
+  .ticker .blink span { animation:blink 600ms step-end 450ms both; }
+  @keyframes blink { 0%, 50% { opacity:.2; } 25%, 75%, 100% { opacity:1; } }
+  .ticker .num { color:#ffd23d; }
+  .ticker .mine { color:#7dff9b; }
+  .board .side { flex:none; display:flex; align-items:center; gap:14px; }
+  .board .wait { text-align:right; font-size:12px; color:#ff9b7d; }
+  .board .wait b { display:block; font-size:22px; font-weight:400; color:var(--led); }
+  .sound { padding:6px 8px; border:1px solid #444; border-radius:6px; background:none; color:#ff9b7d; font-family:var(--dot); font-size:12px; cursor:pointer; }
+
+  /* 첫 화면 */
+  .hero { display:grid; grid-template-columns:1fr 400px; gap:64px; align-items:start; padding:72px 0 80px; }
+  h1 { margin:0; font-size:clamp(38px,5.6vw,64px); font-weight:800; line-height:1.18; letter-spacing:-.04em; }
+  h1 .red { color:var(--red-text); }
+  .lead { margin:24px 0 0; font-size:18px; line-height:1.75; color:var(--sub); max-width:28em; }
+  .steps { margin:36px 0 0; padding:0; list-style:none; display:grid; gap:14px; }
+  .steps li { display:flex; gap:14px; align-items:baseline; font-size:16px; }
+  .steps span { flex:none; font-family:var(--mono); font-weight:700; color:var(--red-text); }
+
+  /* 번호표 발급기 */
+  .machine { background:var(--machine); border:1px solid var(--edge); border-radius:22px 22px 10px 10px; padding:22px 22px 0; box-shadow:0 30px 50px -30px rgba(0,0,0,.35); }
+  .plate { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; font-size:13px; font-weight:700; color:var(--sub); }
+  .plate i { font-style:normal; font-family:var(--mono); color:var(--ink); }
+  .screen { background:#1d2a24; border-radius:10px; padding:14px; border:4px solid #d3d8db; }
+  .screen label { display:block; font-family:var(--dot); font-size:12px; color:#7fdc9a; margin-bottom:6px; }
+  textarea { display:block; width:100%; min-height:84px; border:0; background:transparent; resize:none; color:#c9f5d4; font-family:var(--dot); font-size:17px; line-height:1.5; }
+  textarea:focus, #hope:focus { outline:none; }
+  .screen .hope-label { margin:10px 0 4px; padding-top:10px; border-top:1px dashed #3d5a49; }
+  #hope { display:block; width:100%; border:0; background:transparent; color:#ffe58a; font-family:var(--dot); font-size:15px; padding:2px 0; }
+  #hope::placeholder { color:#78b088; }
+  textarea::placeholder { color:#78b088; }
+  .len { margin-top:4px; text-align:right; font-family:var(--dot); font-size:11px; color:#7fdc9a; }
+  .keys { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:16px; }
+  .keys input { position:absolute; opacity:0; pointer-events:none; }
+  .key { display:block; padding:10px 4px; text-align:center; font-size:13px; font-weight:600; border-radius:8px; background:#fff; border:1px solid var(--edge);
+         box-shadow:0 3px 0 var(--edge); cursor:pointer; transition:transform 120ms var(--ease-out), box-shadow 120ms var(--ease-out), background-color 150ms ease; }
+  input:checked + .key { background:var(--ink); color:#fff; border-color:var(--ink); box-shadow:0 1px 0 #000; transform:translateY(2px); }
+  input:focus-visible + .key { outline:2px solid var(--red); outline-offset:2px; }
+  .press { display:flex; align-items:center; gap:16px; margin-top:20px; }
+  .btn-red { flex:none; width:84px; height:84px; border-radius:50%; border:0; background:radial-gradient(circle at 35% 30%, var(--red), #b01c15 70%);
+             color:#fff; font-weight:800; font-size:15px; line-height:1.2; cursor:pointer; box-shadow:0 6px 0 #8b1510, 0 10px 20px -6px rgba(0,0,0,.4);
+             transition:transform 120ms var(--ease-out), box-shadow 120ms var(--ease-out); }
+  .btn-red:active { transform:translateY(5px); box-shadow:0 1px 0 #8b1510, 0 4px 10px -6px rgba(0,0,0,.4); }
+  .press p { margin:0; font-size:13px; line-height:1.6; color:var(--sub); }
+  .warn { min-height:22px; margin-top:10px; font-size:14px; font-weight:600; color:var(--red-text); }
+  .slot { height:14px; margin:14px -22px 0; background:#2b2b2b; border-radius:0 0 10px 10px; }
+
+  /* 번호표 출력 창 */
+  dialog { border:0; padding:0; background:none; overflow:visible; max-width:calc(100vw - 32px); }
+  dialog::backdrop { background:rgba(12,14,18,.62); }
+  dialog[open] { animation:fade 200ms ease; }
+  .printer { width:360px; max-width:100%; height:26px; margin:0 auto; border-radius:8px; background:#2b2b2b; position:relative; z-index:1; box-shadow:0 10px 20px -8px rgba(0,0,0,.6); }
+  .printer::after { content:""; position:absolute; left:16px; right:16px; bottom:7px; height:4px; border-radius:2px; background:#0c0c0c; }
+  .feed { width:320px; max-width:calc(100% - 40px); margin:-12px auto 0; overflow:hidden; padding-bottom:30px; }
+  .ticket { position:relative; background:var(--paper); font-family:var(--mono); padding:34px 22px 22px; box-shadow:0 18px 30px -16px rgba(0,0,0,.55);
+            -webkit-mask:radial-gradient(circle 6px at 50% 100%, transparent 98%, #000) 0 0/16px 100%; mask:radial-gradient(circle 6px at 50% 100%, transparent 98%, #000) 0 0/16px 100%; }
+  .ticket.print { animation:print 1400ms steps(14) both; }
+  @keyframes print { from { transform:translateY(-100%); } }
+  .t-head { text-align:center; font-size:12px; color:var(--sub); }
+  .t-no { text-align:center; font-size:68px; font-weight:700; letter-spacing:.04em; line-height:1.05; margin:8px 0 4px; }
+  .t-cat { text-align:center; font-size:13px; }
+  .t-cut { border:0; border-top:1px dashed #b9b4a6; margin:16px 0; }
+  .t-text { font-size:17px; line-height:1.6; }
+  .t-hope, .mini .hope { color:#1f4fa8; }
+  .t-hope { margin-top:10px; font-size:15px; line-height:1.5; }
+  .mini .hope { margin:-6px 0 14px; font-size:13.5px; line-height:1.5; }
+  .t-meta { display:flex; justify-content:space-between; gap:8px; font-size:11.5px; color:var(--sub); }
+  .t-msg { margin-top:12px; text-align:center; font-size:12px; color:var(--sub); }
+  .barcode { display:flex; justify-content:center; gap:2px; height:36px; margin-top:12px; }
+  .barcode i { width:var(--w); background:var(--ink); }
+  .actions { display:flex; gap:8px; width:320px; max-width:calc(100% - 40px); margin:0 auto; opacity:0; transform:translateY(8px); transition:opacity 250ms var(--ease-out), transform 250ms var(--ease-out); }
+  .actions.show { opacity:1; transform:none; }
+  .actions button { flex:1; padding:13px; border-radius:10px; border:0; font-weight:700; font-size:15px; cursor:pointer; transition:transform 120ms var(--ease-out); }
+  .actions button:active { transform:scale(.97); }
+  .actions .primary { background:var(--red); color:#fff; }
+  .actions .ghost { background:#fff; color:var(--ink); }
+
+  /* 롤링페이퍼(번호표 게시판) */
+  .room { padding:72px 0 40px; border-top:1px solid var(--edge); }
+  .room-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:16px; }
+  .room h2 { margin:0; font-size:30px; font-weight:800; letter-spacing:-.03em; }
+  .room-head p { margin:8px 0 0; color:var(--sub); }
+  .sorts { display:flex; border:1px solid var(--edge); border-radius:10px; overflow:hidden; }
+  .sorts button { padding:8px 14px; border:0; background:transparent; font-size:14px; cursor:pointer; color:var(--sub); transition:background-color 150ms ease, color 150ms ease; }
+  .sorts button + button { border-left:1px solid var(--edge); }
+  .sorts button[aria-pressed="true"] { background:var(--ink); color:#fff; }
+  .tabs { display:flex; flex-wrap:wrap; gap:6px; margin:22px 0 28px; }
+  .tabs button { padding:7px 14px; border-radius:999px; border:1px solid var(--edge); background:transparent; font-size:14px; cursor:pointer; transition:background-color 150ms ease, color 150ms ease; }
+  .tabs button[aria-pressed="true"] { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:26px 20px; align-items:start; }
+  .mini { position:relative; background:var(--paper); font-family:var(--mono); padding:22px 16px 14px; transform:rotate(var(--r)); box-shadow:0 10px 18px -12px rgba(0,0,0,.35); }
+  .mini::before { content:""; position:absolute; top:-7px; left:50%; width:14px; height:14px; margin-left:-7px; border-radius:50%; background:radial-gradient(circle at 35% 35%, #ff7a72, var(--red)); box-shadow:0 2px 3px rgba(0,0,0,.3); }
+  .mini.mine { outline:2px solid var(--red); outline-offset:-2px; }
+  .mini.fresh { animation:pin 500ms var(--ease-out); }
+  @keyframes pin { from { opacity:0; transform:translateY(-28px) rotate(0deg) scale(1.04); } }
+  .stamp { position:absolute; top:22px; left:88px; padding:3px 7px; border:2px solid currentColor; border-radius:4px; font-family:var(--sans); font-size:12px; font-weight:800;
+           letter-spacing:.06em; transform:rotate(-12deg); mix-blend-mode:multiply; pointer-events:none; }
+  .stamp.s1 { color:#1f4fa8; } .stamp.s2 { color:var(--red-text); }
+  .stamp.land { animation:stamp 280ms var(--ease-out) both; }
+  @keyframes stamp { from { opacity:0; transform:rotate(-12deg) scale(1.8); } }
+  .t-stamp { top:58px; left:auto; right:22px; font-size:16px; padding:4px 10px; }
+  .legend { margin-top:10px; font-size:13px; color:var(--sub); }
+  .legend b { padding:1px 6px; border:1.5px solid currentColor; border-radius:3px; font-size:11.5px; }
+  .src { margin-top:28px; padding-top:16px; border-top:1px solid var(--edge); font-size:13px; line-height:1.7; color:var(--sub); }
+  .mini .row { display:flex; justify-content:space-between; align-items:baseline; font-size:12px; color:var(--sub); }
+  .mini .no { font-size:26px; font-weight:700; color:var(--ink); }
+  .mini p { margin:10px 0 14px; font-size:15px; line-height:1.55; }
+  .mini button { width:100%; padding:8px; border-radius:6px; border:1px dashed #b9b4a6; background:transparent; font-family:var(--sans); font-size:13px; cursor:pointer; transition:transform 120ms var(--ease-out), background-color 150ms ease; }
+  .mini button:active { transform:scale(.97); }
+  .mini button[aria-pressed="true"] { background:var(--red-text); border:1px solid var(--red-text); color:#fff; }
+  .mini.bump button { animation:bump 220ms var(--ease-out); }
+  @keyframes bump { 50% { transform:scale(1.06); } }
+  .empty { color:var(--sub); }
+
+  footer { padding:40px 0 56px; text-align:center; font-size:13px; line-height:1.8; color:var(--sub); }
+
+  @media (hover:hover) and (pointer:fine) {
+    .key:hover { background:#f0eee8; } input:checked + .key:hover { background:var(--ink); }
+    .tabs button:hover { border-color:var(--ink); }
+  }
+  @media (max-width:900px) {
+    .hero { grid-template-columns:1fr; gap:44px; padding:48px 0 64px; }
+    .machine { max-width:440px; width:100%; margin:0 auto; }
+  }
+  @media (max-width:560px) {
+    .wrap { padding:0 16px; }
+    .board .wrap { gap:10px; min-height:60px; }
+    .board .wait { display:none; }
+    .board .now { min-width:0; padding:4px 6px; font-size:11px; }
+    .ticker { height:52px; font-size:15px; }
+    .ticker .line { white-space:normal; line-height:1.4; }
+    .lead { font-size:16.5px; }
+    .machine { padding:18px 16px 0; }
+    .slot { margin:14px -16px 0; }
+    .t-no { font-size:56px; }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    .stamp.land { animation:fade 200ms ease both; }
+    .ticker .blink span { animation:none; }
+    .ticket.print { animation:fade 300ms ease both; }
+    .mini.bump button, .mini.fresh { animation:none; }
+    .btn-red:active, .key, input:checked + .key { transform:none; }
+  }
+  @keyframes fade { from { opacity:0; } }
 </style>
 </head>
 <body>
-<header>
-  <small>2027 새해맞이 국민 참여 캠페인</small>
-  <h1>내가 바꾸고 싶은 행정 불편 한 줄</h1>
-  <p>올 한 해 겪은 불편을 한 줄로 남겨 주세요. 모인 목소리는 새해 행정 개선의 출발점이 됩니다.</p>
-  <div class="count" aria-live="polite">지금까지 <span id="total">0</span>개의 한 줄이 모였어요</div>
-</header>
-
-<form id="f">
-  <label>어떤 분야인가요?</label>
-  <div class="cats" id="catPick"></div>
-
-  <label for="msg">불편한 점 한 줄</label>
-  <textarea id="msg" rows="2" maxlength="60" placeholder="예) 전입신고 하러 갔는데 서류를 또 떼 오라고 해서 두 번 갔어요" required></textarea>
-  <div class="row">
-    <div class="colors" id="colorPick" aria-label="종이 색"></div>
-    <span><span id="len">0</span>/60</span>
+<div class="board" aria-label="호출 전광판">
+  <div class="wrap">
+    <span class="now" id="callLabel">공감 1위</span>
+    <div class="ticker" id="ticker"></div>
+    <div class="side">
+      <div class="wait">대기 인원<b id="total">0</b></div>
+      <button class="sound" id="sound" type="button" aria-pressed="true">소리 켬</button>
+    </div>
   </div>
-  <div class="warn" id="warn" role="alert"></div>
-  <button class="submit" type="submit">롤링페이퍼에 붙이기</button>
-  <div class="note-privacy">🔒 이름·연락처·주민번호 같은 개인정보는 적지 마세요. 적으면 자동으로 막아요. 작성자는 '익명의 국민'으로 표시됩니다.</div>
-</form>
+</div>
 
-<div class="filters" id="filters"></div>
-<div style="text-align:center;margin-top:10px"><button id="sort" style="font:inherit;background:none;border:0;text-decoration:underline;cursor:pointer">공감 많은 순으로 보기</button></div>
-<main id="board" aria-label="롤링페이퍼"></main>
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <h1>2027년 행정,<br>이 번호부터<br><span class="red">불러 주세요</span></h1>
+      <p class="lead"><span class="ph">「내가 바꾸고 싶은 행정 불편 한 줄」</span> <span class="ph">새해 캠페인이에요.</span><br>
+        <span class="ph">올해 겪은 불편을 번호표에 적어 뽑으면</span> <span class="ph">모두의 번호표가 모여</span> <span class="ph">2027년 행정에게 보내는</span> <span class="ph">롤링페이퍼가 됩니다.</span></p>
+      <ol class="steps">
+        <li><span>01</span>발급기에 불편한 점과 바라는 점을 적어요</li>
+        <li><span>02</span>분야를 고르고 빨간 버튼으로 번호표를 뽑아요</li>
+        <li><span>03</span>같은 불편에는 "나도 불편해요"를 눌러요</li>
+      </ol>
+      <p class="src"><span class="ph">2025년 6~12월 국민신문고 온라인 민원</span> <span class="ph">662만여 건 중</span> <span class="ph"><b>56.4%가 교통 분야</b>였어요.</span><br>
+        <span class="ph">불법 주정차 신고와</span> <span class="ph">대중교통 확충 요구가</span> <span class="ph">특히 많았어요.</span> <span class="ph">(청와대·국민권익위원회 분석)</span></p>
+    </div>
 
-<footer>이 페이지는 체험용 시제품입니다. 남긴 글은 이 브라우저에만 저장되고, 예시 글은 모두 가상으로 만든 내용입니다.</footer>
+    <form class="machine" id="f" aria-label="번호표 발급기">
+      <div class="plate">행정 불편 접수 · 번호표 발급기 <i id="nextNo">No. 0001</i></div>
+      <div class="screen">
+        <label for="msg">▶ 불편한 점을 입력하세요 (60자)</label>
+        <textarea id="msg" rows="3" maxlength="60" placeholder="예) 전입신고 서류를 또 떼 오래서 두 번 갔어요" required></textarea>
+        <div class="len"><span id="len">0</span>/60</div>
+        <label for="hope" class="hope-label">▶ 이렇게 바뀌면 좋겠어요 (선택)</label>
+        <input id="hope" maxlength="40" placeholder="예) 서류는 한 번만 내면 되었으면" autocomplete="off">
+      </div>
+      <div class="keys" id="keys" role="radiogroup" aria-label="분야"></div>
+      <div class="press">
+        <button class="btn-red" type="submit" data-impeccable-ignore="hard-offset-shadow">번호표<br>뽑기</button>
+        <p><span class="ph">이름·연락처 같은 개인정보나</span> <span class="ph">욕설은 발급기가 거절해요.</span> <span class="ph">모든 번호표는 익명이에요.</span></p>
+      </div>
+      <div class="warn" id="warn" role="alert"></div>
+      <div class="slot" aria-hidden="true"></div>
+    </form>
+  </section>
+
+  <section class="room" id="room">
+    <div class="room-head">
+      <div>
+        <h2>2027 행정에게 보내는 롤링페이퍼</h2>
+        <p><span class="ph">모두가 꽂은 번호표예요.</span> <span class="ph">같은 불편이면 공감을 눌러 주세요.</span><br><span class="ph">공감이 많을수록</span> <span class="ph">전광판에 먼저 호출돼요.</span></p>
+        <p class="legend"><span class="ph">공감 20개 <b style="color:#1f4fa8">검토 중</b> · 35개 <b style="color:var(--red-text)">부서 전달</b> 도장이 찍혀요</span> <span class="ph">(체험용 기준)</span></p>
+      </div>
+      <div class="sorts" id="sorts" role="group" aria-label="정렬">
+        <button type="button" data-s="no">번호순</button><button type="button" data-s="likes">공감 많은 순</button><button type="button" data-s="stage">처리 단계순</button>
+      </div>
+    </div>
+    <div class="tabs" id="tabs"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <footer>
+    <span class="ph">체험용 시제품입니다.</span> <span class="ph">번호표는 이 브라우저에만 저장돼요.</span><br>
+    <span class="ph">미리 꽂힌 번호표는</span> <span class="ph">국민신문고 민원 분석 결과를 참고해</span> <span class="ph">새로 쓴 가상의 예시입니다.</span><br>
+    <span class="ph">글꼴: Pretendard, 갈무리(Galmuri), 나눔고딕코딩</span> <span class="ph">(모두 SIL Open Font License)</span> <span class="ph">· 효과음은 브라우저에서 직접 합성</span>
+  </footer>
+</div>
+
+<dialog id="dlg" aria-label="발급된 번호표">
+  <div class="printer" aria-hidden="true"></div>
+  <div class="feed" id="feed"></div>
+  <div class="actions" id="actions">
+    <button type="button" class="ghost" id="share">공유하기</button>
+    <button type="button" class="primary" id="pin">롤링페이퍼에 꽂기</button>
+  </div>
+</dialog>
 
 <script>
 const CATS = ['민원·서류', '교통', '복지·돌봄', '디지털·앱', '생활·안전', '기타'];
-const COLORS = ['#ffe9a8', '#ffd1dc', '#cdeccd', '#cfe4ff', '#e6d8ff'];
+// 예시 번호표: 국민신문고 민원 분석(교통 56.4%, 불법 주정차·대중교통 확충 요구, 장기 미처리 민원 등)을 참고해 새로 쓴 가상 문장
 const SAMPLES = [
   ['민원·서류', '이사할 때마다 기관마다 주소를 따로 바꿔야 해서 하루가 다 가요', 31],
-  ['교통', '버스 앱마다 도착 시간이 달라서 뭘 믿어야 할지 모르겠어요', 24],
-  ['복지·돌봄', '받을 수 있는 지원금이 있는지 신청 기간이 지나서야 알았어요', 42],
+  ['교통', '아파트 앞 불법 주차를 신고해도 다음 날 또 같은 자리에 차가 서 있어요', 34],
+  ['복지·돌봄', '받을 수 있던 지원금을 신청 기간이 지나서야 알았어요', 42],
+  ['교통', '신도시로 이사 왔는데 지하철 연장 소식만 몇 년째 기다리고 있어요', 29],
   ['디지털·앱', '정부 앱마다 로그인 방식이 달라서 부모님이 혼자 못 쓰세요', 37],
-  ['생활·안전', '고장 난 가로등 신고를 어디에 해야 하는지 찾는 데만 10분 걸렸어요', 18],
-  ['민원·서류', '평일 낮에만 열어서 직장인은 휴가를 내야 서류를 뗄 수 있어요', 29],
-  ['교통', '시골 버스는 하루 세 번이라 병원 예약 시간을 버스에 맞춰요', 22],
+  ['민원·서류', '민원을 넣은 지 석 달이 지났는데 아직 처리 중이라는 답만 와요', 38],
+  ['교통', '버스 앱마다 도착 시간이 달라서 뭘 믿어야 할지 모르겠어요', 24],
+  ['생활·안전', '고장 난 가로등 신고할 곳을 찾는 데만 10분 걸렸어요', 18],
+  ['교통', '전기차 충전 구역에 일반 차가 세워져 있어 충전을 못 했어요', 22],
+  ['민원·서류', '평일 낮에만 열어서 직장인은 휴가를 내야 서류를 뗄 수 있어요', 27],
+  ['교통', '시골 버스는 하루 세 번이라 병원 예약을 버스 시간에 맞춰요', 19],
+  ['복지·돌봄', '부모님 돌봄 서비스는 내야 할 서류가 너무 많아서 신청을 포기했어요', 17],
   ['디지털·앱', '키오스크 글씨가 너무 작고 뒤로 가기 버튼이 안 보여요', 15],
+  ['민원·서류', '이미 낸 서류를 다른 기관에서 또 떼 오라고 해요', 14],
+  ['디지털·앱', '시스템 장애로 몇 주 동안 민원 사이트를 못 써서 답답했어요', 12],
+  ['생활·안전', '밤늦게까지 공사 소음이 이어지는데 어디에 말해야 할지 몰라요', 11],
+  ['기타', '안내 전화를 걸면 부서를 세 번 옮겨 다닌 뒤에야 답을 들어요', 9],
 ];
-const KEY = 'rolling-paper-2027';
+// 처리 단계(체험용 기준): 공감 수에 따라 도장이 찍힘
+const STAGES = [[35, '부서 전달'], [20, '검토 중']];
+const stageOf = likes => (STAGES.find(([min]) => likes >= min) || [])[1];
+// 일부 예시에만 '이렇게 바뀌면 좋겠어요'를 붙임 (가상 문장)
+const HOPES = { 0: '주소는 한 번만 바꾸면 모든 기관에 반영됐으면', 1: '신고하면 처리 결과까지 알려 줬으면', 2: '받을 수 있는 지원금을 먼저 알려 줬으면',
+  4: '로그인 한 번으로 모든 정부 앱을 쓸 수 있었으면', 5: '처리 상황을 단계별로 알려 줬으면', 10: '병원 가는 날만이라도 부르면 오는 버스가 있었으면',
+  12: '키오스크에 큰 글씨 모드가 있었으면', 16: '전화 한 통이면 담당자와 바로 연결됐으면' };
+const KEY = 'ticket-2027-v3';
 const $ = id => document.getElementById(id);
+const no = id => String(id + 1).padStart(4, '0');
+const esc = s => s.replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 let notes = JSON.parse(localStorage.getItem(KEY) || 'null') ||
-  SAMPLES.map(([cat, text, likes], i) => ({ id: i, cat, text, likes, color: COLORS[i % COLORS.length], mine: false, liked: false }));
-let filter = '전체', byLikes = false, freshId = null;
+  SAMPLES.map(([cat, text, likes], i) => ({ id: i, cat, text, hope: HOPES[i] || '', likes, liked: false, mine: false }));
+let filter = '전체', sortBy = 'no', bumpId = null, freshId = null, landId = null, current = null;
 const save = () => localStorage.setItem(KEY, JSON.stringify(notes));
 
-// 개인정보로 보이는 입력 차단: 전화번호, 이메일, 주민등록번호, "이름은/저는 ○○○" 패턴
+// 개인정보로 보이는 입력 거절. "저는 직장인입니다" 같은 평범한 문장은 통과하도록 이름 패턴은 좁게 잡음
 const PII = [
   [/01[016789][-.\s]?\d{3,4}[-.\s]?\d{4}/, '전화번호'],
   [/0\d{1,2}[-.\s]\d{3,4}[-.\s]\d{4}/, '전화번호'],
   [/[\w.+-]+@[\w-]+\.[\w.]+/, '이메일'],
   [/\d{6}[-\s]?[1-4]\d{6}/, '주민등록번호'],
-  [/(제\s?이름은|저는|성함은)\s?[가-힣]{2,4}(입니다|이에요|예요|이고)/, '이름'],
+  [/(제\s?이름은|성함은|이름은)\s?[가-힣]{2,4}/, '이름'],
 ];
 const findPII = t => (PII.find(([re]) => re.test(t)) || [])[1];
+// 욕설·비방 거절: 띄어쓰기·특수문자를 끼워 넣어도 잡히도록 한글·자모만 남기고 검사
+const BAD = /씨발|시발|씨바|ㅅㅂ|ㅆㅂ|병신|ㅂㅅ|개새|개색|좆|ㅈㄹ|지랄|염병|니미|닥쳐|꺼져|미친놈|미친년|등신|븅신|썅|존나|세금도둑|월급루팡/;
+const isRude = t => BAD.test(t.replace(/[^가-힣ㄱ-ㅎ]/g, '').replace(/시발점|시발역|등신대/g, ''));
 
-$('catPick').innerHTML = CATS.map((c, i) =>
-  `<label style="margin:0;font-weight:400"><input type="radio" name="cat" value="${c}" ${i ? '' : 'checked'}><span>${c}</span></label>`).join('');
-$('colorPick').innerHTML = COLORS.map((c, i) =>
-  `<input type="radio" name="color" value="${c}" style="background:${c}" aria-label="종이 색 ${i + 1}" ${i ? '' : 'checked'}>`).join('');
-$('filters').innerHTML = ['전체', ...CATS].map(c => `<button type="button" data-c="${c}">${c}</button>`).join('');
+/* 효과음: 파일 없이 브라우저에서 직접 합성 (저작권 걱정 없음) */
+let soundOn = true, ac;
+function tone(freq, at, len, type = 'sine', vol = .22) {
+  ac ||= new (window.AudioContext || window.webkitAudioContext)();
+  const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + at;
+  o.type = type; o.frequency.value = freq;
+  g.gain.setValueAtTime(.0001, t);
+  g.gain.exponentialRampToValueAtTime(vol, t + .015);
+  g.gain.exponentialRampToValueAtTime(.0001, t + len);
+  o.connect(g).connect(ac.destination); o.start(t); o.stop(t + len + .05);
+}
+const printSound = () => soundOn && [...Array(14)].forEach((_, i) => tone(180 + (i % 2) * 40, i * .1, .05, 'square', .03));
+const thump = () => soundOn && (tone(90, 0, .18, 'triangle', .5), tone(60, .01, .22, 'sine', .4));
+const dingdong = () => soundOn && (tone(880, 0, .9), tone(698.5, .38, 1.1));
+$('sound').onclick = () => { soundOn = !soundOn; $('sound').textContent = soundOn ? '소리 켬' : '소리 끔'; $('sound').setAttribute('aria-pressed', soundOn); };
 
-const esc = s => s.replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+/* 전광판: 공감 상위 불편이 아래에서 위로 넘어오며 한 번 깜빡임 (역 안내판 방식)
+   왼쪽 이름표가 무엇을 보여 주는지 설명. 내 번호표·단계 상승 알림은 끼어들어 바로 표시 */
+let callIdx = 0, priority = null, announce = null, gen = 0;
+const wait = ms => new Promise(r => setTimeout(r, ms));
+function nextItem() {
+  if (announce) { const a = announce; announce = null;
+    return { label: a.stage, cls: 'mine', body: esc(a.n.text) }; }
+  if (priority) { const p = priority; priority = null;
+    return { label: '접수 완료', cls: 'mine', body: `${no(p.id)}번 번호표가 롤링페이퍼에 꽂혔어요` }; }
+  const top = [...notes].sort((a, b) => b.likes - a.likes).slice(0, 3);
+  const i = callIdx++ % top.length, n = top[i];
+  return { label: `공감 ${i + 1}위`, cls: '', body: esc(n.text) };
+}
+function show(html, blink) {
+  const box = $('ticker'), old = box.lastElementChild, el = document.createElement('div');
+  el.className = 'line' + (blink ? ' blink' : ''); el.innerHTML = html;
+  box.append(el);
+  // 넓은 화면에서는 한 줄에 다 들어가도록 글자 크기를 줄임
+  if (!matchMedia('(max-width:560px)').matches) {
+    let size = parseFloat(getComputedStyle(box).fontSize);
+    while (el.scrollWidth > box.clientWidth && size > 13) el.style.fontSize = --size + 'px';
+  }
+  if (!old) return;
+  if (calm()) return old.remove();
+  el.classList.add('enter'); el.offsetWidth; el.classList.remove('enter');
+  old.classList.add('leave');
+  old.addEventListener('transitionend', () => old.remove(), { once: true });
+}
+async function nextCall() {
+  const my = ++gen;
+  while (my === gen) {
+    const it = nextItem();
+    $('callLabel').textContent = it.label;
+    show(`<span class="${it.cls}">${it.body}</span>`, true);
+    await wait(Math.max(4000, it.body.length * 100)); if (my !== gen) return;
+  }
+}
+
+$('keys').innerHTML = CATS.map((c, i) =>
+  `<label><input type="radio" name="cat" value="${c}" ${i ? '' : 'checked'}><span class="key">${c}</span></label>`).join('');
+$('tabs').innerHTML = ['전체', ...CATS].map(c => `<button type="button" data-c="${c}">${c}</button>`).join('');
 
 function render() {
   $('total').textContent = notes.length;
-  document.querySelectorAll('#filters button').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === filter));
-  $('sort').textContent = byLikes ? '최신 순으로 보기' : '공감 많은 순으로 보기';
+  $('nextNo').textContent = 'No. ' + no(notes.length);
+  document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === filter));
+  document.querySelectorAll('#sorts button').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === sortBy));
   let list = notes.filter(n => filter === '전체' || n.cat === filter);
-  list = byLikes ? [...list].sort((a, b) => b.likes - a.likes) : [...list].reverse();
-  $('board').innerHTML = list.map(n => `
-    <article class="card${n.id === freshId ? ' new' : ''}" style="background:${n.color};--r:${(n.id * 37 % 5) - 2}deg">
-      <div class="cat">#${n.cat}</div>
+  const rank = n => STAGES.findIndex(([min]) => n.likes >= min) + 1 || 9; // 부서 전달=1, 검토 중=2, 접수=9
+  list = sortBy === 'likes' ? [...list].sort((a, b) => b.likes - a.likes)
+       : sortBy === 'stage' ? [...list].sort((a, b) => rank(a) - rank(b) || b.likes - a.likes)
+       : list;
+  $('grid').innerHTML = list.map(n => `
+    <article class="mini${n.mine ? ' mine' : ''}${n.id === bumpId ? ' bump' : ''}${n.id === freshId ? ' fresh' : ''}" style="--r:${(n.id * 37 % 5 - 2) * .6}deg">
+      ${stageOf(n.likes) ? `<span class="stamp ${n.likes >= 35 ? 's2' : 's1'}${n.id === landId ? ' land' : ''}">${stageOf(n.likes)}</span>` : ''}
+      <div class="row"><span class="no">${no(n.id)}</span><span>${n.cat}${n.mine ? ' · 내 번호표' : ''}</span></div>
       <p>${esc(n.text)}</p>
-      <div class="foot">
-        <span>${n.mine ? '내가 쓴 한 줄' : '익명의 국민'}</span>
-        <button data-id="${n.id}" aria-pressed="${n.liked}">나도 불편해요 ${n.likes}</button>
-      </div>
-    </article>`).join('') || '<p style="text-align:center;color:#888">아직 이 분야에는 글이 없어요. 첫 한 줄을 남겨 주세요!</p>';
+      ${n.hope ? `<p class="hope">→ ${esc(n.hope)}</p>` : ''}
+      <button data-id="${n.id}" aria-pressed="${n.liked}">나도 불편해요 ${n.likes}</button>
+    </article>`).join('') || '<p class="empty">이 분야는 아직 번호표가 없어요. 첫 번호표를 뽑아 주세요.</p>';
 }
 
+// 번호마다 다른 바코드 막대(장식용)
+const bars = id => [...(no(id) + '2027' + no(id * 7 + 3)).repeat(2)].map(d => `<i style="--w:${(+d % 3) + 1}px"></i>`).join('');
+
+function printTicket(n) {
+  const d = new Date(), pad = v => String(v).padStart(2, '0');
+  const when = `${d.getFullYear()}.${pad(d.getMonth() + 1)}.${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  $('feed').innerHTML = `
+    <div class="ticket print">
+      <div class="t-head">2027 새해 · 행정 불편 접수</div>
+      <div class="t-no">${no(n.id)}</div>
+      <div class="t-cat">${n.cat}</div>
+      <hr class="t-cut">
+      <div class="t-text">${esc(n.text)}</div>
+      ${n.hope ? `<div class="t-hope">→ ${esc(n.hope)}</div>` : ''}
+      <hr class="t-cut">
+      <div class="t-meta"><span>발급 ${when}</span><span>앞선 번호표 ${n.id}장</span></div>
+      <div class="barcode" aria-hidden="true">${bars(n.id)}</div>
+      <div class="t-msg">새해에는 바뀌길 바랍니다</div>
+      <span class="stamp s2 t-stamp" id="tStamp" hidden>접수</span>
+    </div>`;
+  $('actions').classList.remove('show');
+  $('share').textContent = '공유하기';
+  $('dlg').showModal();
+  printSound();
+  const done = () => { $('tStamp').hidden = false; $('tStamp').classList.add('land'); thump(); setTimeout(dingdong, 250); $('actions').classList.add('show'); $('pin').focus(); };
+  if (calm()) done(); else $('feed').firstElementChild.addEventListener('animationend', done, { once: true });
+}
+
+$('pin').onclick = () => $('dlg').close();
+$('dlg').addEventListener('close', () => {
+  if (!current) return;
+  freshId = current.id; priority = current; current = null; nextCall();
+  filter = '전체'; sortBy = 'no'; render();
+  (document.querySelector('.mini.fresh') || $('room')).scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'center' });
+});
+$('share').onclick = async () => {
+  const n = notes[notes.length - 1];
+  const text = `나는 ${no(n.id)}번 번호표를 뽑았어요. 2027년 행정에 바라는 불편 한 줄, 같이 남겨요!`;
+  try {
+    if (navigator.share) await navigator.share({ title: document.title, text, url: location.href });
+    else { await navigator.clipboard.writeText(`${text} ${location.href}`); $('share').textContent = '링크 복사됨'; }
+  } catch { /* 공유 창을 닫은 경우 */ }
+};
+
 $('msg').addEventListener('input', e => { $('len').textContent = e.target.value.length; $('warn').textContent = ''; });
+$('hope').addEventListener('input', () => { $('warn').textContent = ''; });
+$('hope').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); $('f').requestSubmit(); } });
+$('msg').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('f').requestSubmit(); } });
 
 $('f').addEventListener('submit', e => {
   e.preventDefault();
   const text = $('msg').value.trim().replace(/\s+/g, ' ');
   if (text.length < 5) return $('warn').textContent = '조금만 더 자세히 적어 주세요 (5자 이상).';
-  const hit = findPII(text);
-  if (hit) return $('warn').textContent = `${hit}로 보이는 내용이 있어요. 개인정보는 빼고 적어 주세요.`;
-  const id = Math.max(-1, ...notes.map(n => n.id)) + 1;
-  notes.push({ id, cat: e.target.cat.value, text, likes: 0, color: e.target.color.value, mine: true, liked: false });
-  freshId = id; filter = '전체'; byLikes = false;
-  save(); render();
-  $('msg').value = ''; $('len').textContent = 0;
-  $('board').scrollIntoView({ behavior: 'smooth' });
+  const hope = $('hope').value.trim().replace(/\s+/g, ' ');
+  const hit = findPII(text + ' ' + hope);
+  if (hit) return $('warn').textContent = `${hit}${hit === '이름' ? '으로' : '로'} 보이는 내용이 있어 발급하지 않았어요. 개인정보는 빼고 적어 주세요.`;
+  if (isRude(text + hope)) return $('warn').textContent = '욕설이나 비방으로 보이는 표현이 있어 발급하지 않았어요. 불편한 점만 적어 주세요.';
+  const n = { id: notes.length, cat: e.target.cat.value, text, hope, likes: 0, liked: false, mine: true };
+  notes.push(n); current = n; bumpId = landId = null;
+  save(); render(); printTicket(n);
+  $('msg').value = $('hope').value = ''; $('len').textContent = 0;
 });
 
-$('filters').addEventListener('click', e => { if (e.target.dataset.c) { filter = e.target.dataset.c; render(); } });
-$('sort').addEventListener('click', () => { byLikes = !byLikes; render(); });
-$('board').addEventListener('click', e => {
-  const n = notes.find(n => n.id === +e.target.dataset.id);
+$('tabs').addEventListener('click', e => { if (e.target.dataset.c) { filter = e.target.dataset.c; freshId = landId = null; render(); } });
+$('sorts').addEventListener('click', e => { if (e.target.dataset.s) { sortBy = e.target.dataset.s; freshId = landId = null; render(); } });
+$('grid').addEventListener('click', e => {
+  const btn = e.target.closest('button[data-id]');
+  const n = btn && notes.find(n => n.id === +btn.dataset.id);
   if (!n) return;
-  n.liked = !n.liked; n.likes += n.liked ? 1 : -1;
+  const before = stageOf(n.likes);
+  n.liked = !n.liked; n.likes += n.liked ? 1 : -1; bumpId = n.liked ? n.id : null; freshId = null;
+  const after = stageOf(n.likes);
+  landId = n.liked && after && after !== before ? n.id : null;
   save(); render();
+  if (landId !== null) { thump(); announce = { n, stage: after }; nextCall(); }
 });
 
 render();
+nextCall();
 </script>
 </body>
 </html>
