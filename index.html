@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027, 이것만은 바꿔 주세요 | 행정 불편 한 줄 롤링페이퍼</title>
+<style>
+  :root { --bg:#f6f1e7; --ink:#2b2b2b; --accent:#c8102e; --line:#d9cfbf; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,"Malgun Gothic","Apple SD Gothic Neo",sans-serif; background:var(--bg); color:var(--ink); }
+  header { text-align:center; padding:40px 16px 16px; }
+  header small { color:var(--accent); font-weight:700; letter-spacing:.1em; }
+  h1 { margin:8px 0; font-size:clamp(24px,5vw,38px); }
+  header p { margin:0; color:#666; }
+  .count { margin-top:12px; font-weight:700; }
+  form { max-width:640px; margin:20px auto; padding:20px; background:#fff; border-radius:14px; box-shadow:0 2px 10px rgba(0,0,0,.06); }
+  label { display:block; font-weight:700; margin:12px 0 6px; }
+  .cats { display:flex; flex-wrap:wrap; gap:6px; }
+  .cats input { display:none; }
+  .cats span { display:inline-block; padding:6px 12px; border:1px solid var(--line); border-radius:20px; cursor:pointer; }
+  .cats input:checked + span { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .cats input:focus-visible + span { outline:2px solid var(--accent); }
+  textarea { width:100%; padding:10px; font:inherit; font-size:16px; border:1px solid var(--line); border-radius:8px; resize:none; }
+  .row { display:flex; justify-content:space-between; align-items:center; margin-top:8px; font-size:14px; color:#666; }
+  .colors { display:flex; gap:6px; }
+  .colors input { appearance:none; width:26px; height:26px; border-radius:50%; border:2px solid #fff; box-shadow:0 0 0 1px var(--line); cursor:pointer; margin:0; }
+  .colors input:checked { box-shadow:0 0 0 2px var(--ink); }
+  button.submit { width:100%; margin-top:14px; padding:12px; font:inherit; font-weight:700; font-size:16px; color:#fff; background:var(--accent); border:0; border-radius:8px; cursor:pointer; }
+  .warn { color:var(--accent); font-size:14px; min-height:20px; margin-top:6px; }
+  .note-privacy { font-size:13px; color:#888; margin-top:8px; }
+  .filters { display:flex; flex-wrap:wrap; justify-content:center; gap:6px; padding:0 16px; }
+  .filters button { font:inherit; padding:6px 12px; border:1px solid var(--line); border-radius:20px; background:#fff; cursor:pointer; }
+  .filters button[aria-pressed="true"] { background:var(--ink); color:#fff; }
+  #board { columns:260px; column-gap:16px; max-width:1100px; margin:20px auto 60px; padding:0 16px; }
+  .card { break-inside:avoid; margin:0 0 16px; padding:16px; border-radius:6px; box-shadow:0 3px 8px rgba(0,0,0,.1); transform:rotate(var(--r)); }
+  .card.new { animation:pop .4s ease; }
+  @keyframes pop { from { transform:scale(.6); opacity:0; } }
+  .card .cat { font-size:12px; font-weight:700; opacity:.7; }
+  .card p { margin:8px 0 12px; font-size:17px; line-height:1.5; word-break:keep-all; }
+  .card .foot { display:flex; justify-content:space-between; align-items:center; font-size:13px; opacity:.8; }
+  .card button { font:inherit; font-size:13px; background:rgba(255,255,255,.6); border:0; border-radius:14px; padding:4px 10px; cursor:pointer; }
+  .card button[aria-pressed="true"] { background:var(--ink); color:#fff; }
+  footer { text-align:center; font-size:13px; color:#888; padding:0 16px 40px; }
+</style>
+</head>
+<body>
+<header>
+  <small>2027 새해맞이 국민 참여 캠페인</small>
+  <h1>내가 바꾸고 싶은 행정 불편 한 줄</h1>
+  <p>올 한 해 겪은 불편을 한 줄로 남겨 주세요. 모인 목소리는 새해 행정 개선의 출발점이 됩니다.</p>
+  <div class="count" aria-live="polite">지금까지 <span id="total">0</span>개의 한 줄이 모였어요</div>
+</header>
+
+<form id="f">
+  <label>어떤 분야인가요?</label>
+  <div class="cats" id="catPick"></div>
+
+  <label for="msg">불편한 점 한 줄</label>
+  <textarea id="msg" rows="2" maxlength="60" placeholder="예) 전입신고 하러 갔는데 서류를 또 떼 오라고 해서 두 번 갔어요" required></textarea>
+  <div class="row">
+    <div class="colors" id="colorPick" aria-label="종이 색"></div>
+    <span><span id="len">0</span>/60</span>
+  </div>
+  <div class="warn" id="warn" role="alert"></div>
+  <button class="submit" type="submit">롤링페이퍼에 붙이기</button>
+  <div class="note-privacy">🔒 이름·연락처·주민번호 같은 개인정보는 적지 마세요. 적으면 자동으로 막아요. 작성자는 '익명의 국민'으로 표시됩니다.</div>
+</form>
+
+<div class="filters" id="filters"></div>
+<div style="text-align:center;margin-top:10px"><button id="sort" style="font:inherit;background:none;border:0;text-decoration:underline;cursor:pointer">공감 많은 순으로 보기</button></div>
+<main id="board" aria-label="롤링페이퍼"></main>
+
+<footer>이 페이지는 체험용 시제품입니다. 남긴 글은 이 브라우저에만 저장되고, 예시 글은 모두 가상으로 만든 내용입니다.</footer>
+
+<script>
+const CATS = ['민원·서류', '교통', '복지·돌봄', '디지털·앱', '생활·안전', '기타'];
+const COLORS = ['#ffe9a8', '#ffd1dc', '#cdeccd', '#cfe4ff', '#e6d8ff'];
+const SAMPLES = [
+  ['민원·서류', '이사할 때마다 기관마다 주소를 따로 바꿔야 해서 하루가 다 가요', 31],
+  ['교통', '버스 앱마다 도착 시간이 달라서 뭘 믿어야 할지 모르겠어요', 24],
+  ['복지·돌봄', '받을 수 있는 지원금이 있는지 신청 기간이 지나서야 알았어요', 42],
+  ['디지털·앱', '정부 앱마다 로그인 방식이 달라서 부모님이 혼자 못 쓰세요', 37],
+  ['생활·안전', '고장 난 가로등 신고를 어디에 해야 하는지 찾는 데만 10분 걸렸어요', 18],
+  ['민원·서류', '평일 낮에만 열어서 직장인은 휴가를 내야 서류를 뗄 수 있어요', 29],
+  ['교통', '시골 버스는 하루 세 번이라 병원 예약 시간을 버스에 맞춰요', 22],
+  ['디지털·앱', '키오스크 글씨가 너무 작고 뒤로 가기 버튼이 안 보여요', 15],
+];
+const KEY = 'rolling-paper-2027';
+const $ = id => document.getElementById(id);
+
+let notes = JSON.parse(localStorage.getItem(KEY) || 'null') ||
+  SAMPLES.map(([cat, text, likes], i) => ({ id: i, cat, text, likes, color: COLORS[i % COLORS.length], mine: false, liked: false }));
+let filter = '전체', byLikes = false, freshId = null;
+const save = () => localStorage.setItem(KEY, JSON.stringify(notes));
+
+// 개인정보로 보이는 입력 차단: 전화번호, 이메일, 주민등록번호, "이름은/저는 ○○○" 패턴
+const PII = [
+  [/01[016789][-.\s]?\d{3,4}[-.\s]?\d{4}/, '전화번호'],
+  [/0\d{1,2}[-.\s]\d{3,4}[-.\s]\d{4}/, '전화번호'],
+  [/[\w.+-]+@[\w-]+\.[\w.]+/, '이메일'],
+  [/\d{6}[-\s]?[1-4]\d{6}/, '주민등록번호'],
+  [/(제\s?이름은|저는|성함은)\s?[가-힣]{2,4}(입니다|이에요|예요|이고)/, '이름'],
+];
+const findPII = t => (PII.find(([re]) => re.test(t)) || [])[1];
+
+$('catPick').innerHTML = CATS.map((c, i) =>
+  `<label style="margin:0;font-weight:400"><input type="radio" name="cat" value="${c}" ${i ? '' : 'checked'}><span>${c}</span></label>`).join('');
+$('colorPick').innerHTML = COLORS.map((c, i) =>
+  `<input type="radio" name="color" value="${c}" style="background:${c}" aria-label="종이 색 ${i + 1}" ${i ? '' : 'checked'}>`).join('');
+$('filters').innerHTML = ['전체', ...CATS].map(c => `<button type="button" data-c="${c}">${c}</button>`).join('');
+
+const esc = s => s.replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+
+function render() {
+  $('total').textContent = notes.length;
+  document.querySelectorAll('#filters button').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === filter));
+  $('sort').textContent = byLikes ? '최신 순으로 보기' : '공감 많은 순으로 보기';
+  let list = notes.filter(n => filter === '전체' || n.cat === filter);
+  list = byLikes ? [...list].sort((a, b) => b.likes - a.likes) : [...list].reverse();
+  $('board').innerHTML = list.map(n => `
+    <article class="card${n.id === freshId ? ' new' : ''}" style="background:${n.color};--r:${(n.id * 37 % 5) - 2}deg">
+      <div class="cat">#${n.cat}</div>
+      <p>${esc(n.text)}</p>
+      <div class="foot">
+        <span>${n.mine ? '내가 쓴 한 줄' : '익명의 국민'}</span>
+        <button data-id="${n.id}" aria-pressed="${n.liked}">나도 불편해요 ${n.likes}</button>
+      </div>
+    </article>`).join('') || '<p style="text-align:center;color:#888">아직 이 분야에는 글이 없어요. 첫 한 줄을 남겨 주세요!</p>';
+}
+
+$('msg').addEventListener('input', e => { $('len').textContent = e.target.value.length; $('warn').textContent = ''; });
+
+$('f').addEventListener('submit', e => {
+  e.preventDefault();
+  const text = $('msg').value.trim().replace(/\s+/g, ' ');
+  if (text.length < 5) return $('warn').textContent = '조금만 더 자세히 적어 주세요 (5자 이상).';
+  const hit = findPII(text);
+  if (hit) return $('warn').textContent = `${hit}로 보이는 내용이 있어요. 개인정보는 빼고 적어 주세요.`;
+  const id = Math.max(-1, ...notes.map(n => n.id)) + 1;
+  notes.push({ id, cat: e.target.cat.value, text, likes: 0, color: e.target.color.value, mine: true, liked: false });
+  freshId = id; filter = '전체'; byLikes = false;
+  save(); render();
+  $('msg').value = ''; $('len').textContent = 0;
+  $('board').scrollIntoView({ behavior: 'smooth' });
+});
+
+$('filters').addEventListener('click', e => { if (e.target.dataset.c) { filter = e.target.dataset.c; render(); } });
+$('sort').addEventListener('click', () => { byLikes = !byLikes; render(); });
+$('board').addEventListener('click', e => {
+  const n = notes.find(n => n.id === +e.target.dataset.id);
+  if (!n) return;
+  n.liked = !n.liked; n.likes += n.liked ? 1 : -1;
+  save(); render();
+});
+
+render();
+</script>
+</body>
+</html>
