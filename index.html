@@ -13,11 +13,16 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic+Coding:wght@400;700&display=swap" rel="stylesheet">
 <style>
+  /* 외부 글꼴 사이트가 막힌 곳(예: 기관 내부망)을 위한 예비 글꼴. 외부 글꼴이 불러와지면 받지 않음 */
+  @font-face { font-family:"Pretendard Local"; src:url(fonts/PretendardVariable.woff2) format("woff2"); font-weight:45 920; font-display:swap; }
+  @font-face { font-family:"Galmuri11 Local"; src:url(fonts/Galmuri11.woff2) format("woff2"); font-display:swap; }
+  @font-face { font-family:"Nanum Gothic Coding Local"; src:url(fonts/NanumGothicCoding-Regular.ttf) format("truetype"); font-weight:400; font-display:swap; }
+  @font-face { font-family:"Nanum Gothic Coding Local"; src:url(fonts/NanumGothicCoding-Bold.ttf) format("truetype"); font-weight:700; font-display:swap; }
   :root {
     --wall:#dfe4e7; --ink:#1b1d22; --sub:#5d5f66; --red:#d7261e; --red-text:#a8190f; --paper:#ffffff;
     --machine:#f7f6f2; --edge:#c3c9cd; --led:#ff6a3d;
-    --sans:"Pretendard", -apple-system, "Malgun Gothic", sans-serif;
-    --mono:"Nanum Gothic Coding", monospace; --dot:"Galmuri11", "Galmuri9", monospace;
+    --sans:"Pretendard", "Pretendard Local", -apple-system, "Malgun Gothic", sans-serif;
+    --mono:"Nanum Gothic Coding", "Nanum Gothic Coding Local", monospace; --dot:"Galmuri11", "Galmuri11 Local", monospace;
     --ease-out:cubic-bezier(0.23, 1, 0.32, 1); --ease-in-out:cubic-bezier(0.77, 0, 0.175, 1);
   }
   * { box-sizing:border-box; }
@@ -244,7 +249,7 @@
   <footer>
     <span class="ph">체험용 시제품입니다.</span> <span class="ph">번호표는 이 브라우저에만 저장돼요.</span><br>
     <span class="ph">미리 꽂힌 번호표는</span> <span class="ph">국민신문고 민원 분석 결과를 참고해</span> <span class="ph">새로 쓴 가상의 예시입니다.</span><br>
-    <span class="ph">글꼴: Pretendard, 갈무리(Galmuri), 나눔고딕코딩</span> <span class="ph">(모두 SIL Open Font License)</span> <span class="ph">· 효과음은 브라우저에서 직접 합성</span>
+    <span class="ph">글꼴: Pretendard, 갈무리(Galmuri), 나눔고딕코딩</span> <span class="ph">(모두 SIL Open Font License, 라이선스 전문은 fonts 폴더)</span> <span class="ph">· 효과음은 브라우저에서 직접 합성</span>
   </footer>
 </div>
 
